@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "CampusConnect API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "2. Auth - Register Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Anudeep\",\n  \"email\": \"anudeep@campusconnect.edu\",\n  \"password\": \"Student@123\"\n}" },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "3. Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@campusconnect.edu\",\n  \"password\": \"Admin@12345\"\n}" },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "4. Auth - Get Current User",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "5. Students - List & Search",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/students?search=anudeep&department=CSE&page=1&limit=10"
+      }
+    },
+    {
+      "name": "6. Courses - Create (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"courseName\": \"Full-Stack Node.js\",\n  \"courseCode\": \"CS401\",\n  \"department\": \"CSE\",\n  \"credits\": 4\n}" },
+        "url": "{{baseUrl}}/courses"
+      }
+    },
+    {
+      "name": "7. Requests - Submit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Bonafide Certificate\",\n  \"description\": \"Need bonafide certificate for scholarship.\"\n}" },
+        "url": "{{baseUrl}}/requests"
+      }
+    },
+    {
+      "name": "8. Documents - Upload",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "" }] },
+        "url": "{{baseUrl}}/documents/upload"
+      }
+    },
+    {
+      "name": "9. Reports - Download Students CSV (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/reports/students"
+      }
+    }
+  ]
+}

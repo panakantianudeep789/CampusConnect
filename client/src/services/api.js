@@ -1,0 +1,19 @@
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: '/api',
+});
+
+// Attach JWT Bearer token to every outgoing request if present
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('cc_token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+export default api;
